@@ -2,6 +2,7 @@
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
 
+$first_name = $_POST['first_name'];
 $last_name = $_POST['last_name'];
 $email = $_POST['email'];
 $phone = $_POST['phone'];
@@ -16,9 +17,9 @@ $expiry = $_POST['expiry'];
 $cvv = $_POST['cvv'];
 
 $sql = "INSERT INTO orders
-(last_name,email,phone,address,city,state,zipcode,ticket_qty,total_price,card_number,expiry,cvv)
+(first_name,last_name,email,phone,address,city,state,zipcode,ticket_qty,total_price,card_number,expiry,cvv)
 VALUES
-('$last_name','$email','$phone','$address','$city','$state','$zipcode','$qty','$total','$card','$expiry','$cvv')";
+('$first_name''$last_name','$email','$phone','$address','$city','$state','$zipcode','$qty','$total','$card','$expiry','$cvv')";
 
 $conn->query($sql);
 
@@ -315,6 +316,9 @@ echo "Order placed successfully!";
             <form method="POST">
 
                 <h3>Contact Information</h3>
+
+                 First Name<br>
+                <input type="text" name="first_name" required><br><br>
 
                 Last Name<br>
                 <input type="text" name="last_name" required><br><br>
